@@ -1,12 +1,30 @@
 # Trail Junction
 
-Trail Junction helps hikers plan before they lose service, make sense of unfamiliar junctions, and remember what they saw along the way. The mobile-first web app was built for #BuildHybridAI 2026.
+Plan hikes, save offline maps, read trail signs with Gemini, and keep a photo journal.
+
+**TypeScript, Firebase, Gemini** · [Open live site](https://trail-junction.web.app/)
+
+[![Trail Junction interface](docs/preview.png)](https://trail-junction.web.app/)
+
+Built for #BuildHybridAI 2026.
+
+## Try the Rampart Ridge demo
+
+Choose **Try sign demo** to see how a trail sign connects to the map. The sign lists two routes to the same destination. Automated tests check that each arrow stays paired with its own distance.
+
+```mermaid
+flowchart LR
+  A[Sign photo] --> B[Gemini]
+  B --> C[Review destinations and arrows]
+  D[Manual entry] --> C
+  C --> E[Saved map]
+```
 
 Search U.S. trails, preview routes, and download maps for offline use. Explore recommends trails based on saved maps and logged hikes. At a junction, photograph a sign, review its destinations and arrows, and highlight a matching place or branch on the saved map. The Rampart Ridge demo walks through that flow with a real National Park Service sign. The photo journal keeps hike notes, photos, and captions together and can sync across devices when you sign in.
 
 Firebase AI Logic reads sign photos using Gemini Nano on compatible desktop Chrome once the model is downloaded. It falls back to cloud Gemini when the local model is unavailable and the device is online. On phones and tablets, AI sign reading requires internet access. Downloaded maps and manual sign entry work offline. The journal also uses cloud Gemini to suggest identifications and write short nature notes for photos of plants, fungi, and wildlife.
 
-[Visit Trail Junction](https://trail-junction.web.app/)
+
 
 ## Run locally
 
